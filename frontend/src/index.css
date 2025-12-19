@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===============================
+   Global styles
+   =============================== */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* ===============================
+   Animation delay utilities
+   =============================== */
+
+.animation-delay-200 { animation-delay: 0.2s; }
+.animation-delay-400 { animation-delay: 0.4s; }
+.animation-delay-600 { animation-delay: 0.6s; }
+.animation-delay-1000 { animation-delay: 1s; }
+.animation-delay-2000 { animation-delay: 2s; }
+
+/* ===============================
+   Avatar walking animation
+   =============================== */
+
+@keyframes walk {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2px); }
+}
+
+.animate-walk {
+  animation: walk 0.3s ease-in-out infinite;
+}
+
+/* ===============================
+   Subtle flicker (optional cue)
+   =============================== */
+
+@keyframes flicker {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.02); }
+  50% { transform: scale(0.98); }
+  75% { transform: scale(1.01); }
+}
+
+.animate-flames {
+  animation: flicker 0.8s ease-in-out infinite;
+}
+
+/* ===============================
+   ASCII FIRE OVERLAY (STABLE)
+   =============================== */
+
+/*
+  This overlays fire ABOVE the house.
+  It does NOT replace the house.
+  No emojis. No content swapping.
+*/
+
+.ascii-fire {
+  position: relative;
+}
+
+.ascii-fire::before {
+  content:
+    "                \A"
+    "                \A"
+    "     🔥^^*🔥 ^^🔥  \A"
+    "    🔥 ^🔥^^^ 🔥 \A"
+    "   🔥.       🔥\A";
+  white-space: pre;
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: monospace;
+  font-size: 11px;
+  line-height: 1.1;
+  pointer-events: none;
+  z-index: 15;
+  animation: ascii-fire-flicker 0.6s steps(1) infinite;
+}
+
+@keyframes ascii-fire-flicker {
+  0% {
+    opacity: 0.9;
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateX(-50%) translateY(-1px);
+  }
+  100% {
+    opacity: 0.85;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ===============================
+   Burning shake (danger feedback)
+   =============================== */
+
+.animate-burning {
+  animation: burn-shake 0.15s infinite alternate;
+}
+
+@keyframes burn-shake {
+  from { transform: rotate(-0.6deg); }
+  to   { transform: rotate(0.6deg); }
+}
