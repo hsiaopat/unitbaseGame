@@ -4,9 +4,9 @@ An interactive game simulating the challenges of property management, focusing o
 
 ## Game Concept
 
-You're a property manager facing a chaotic day where tickets are flooding in from all directions - maintenance requests, leasing inquiries, vendor coordination, resident complaints, accounting tasks, and inspections. Your goal is to efficiently triage these tickets by assigning them to either AI agents (fast & cheap but may need review) or human staff (slower & expensive but always reliable).
+You're a property manager facing a chaotic day where tickets are flooding in from all directions - maintenance requests, leasing inquiries, vendor coordination, resident complaints, accounting tasks, and inspections. Your goal is to efficiently triage these tickets by assigning them to either AI agents (fast & cheap but may need review) or human staff (slower & expensive but reliable).
 
-**Win Condition:** Survive 3 minutes with tenant satisfaction above 50% and budget remaining!
+**Win Condition:** Survive in the alloted amount of minutes with tenant satisfaction above 50% and budget remaining!
 
 ## Tech Stack
 
@@ -124,7 +124,7 @@ Open your browser and navigate to `http://localhost:5173` to play the game!
    - Keep your **Budget** above $0
    - Keep **Tenant Satisfaction** above 50%
    - Don't let tickets sit unassigned for too long (they'll fail after 30 seconds)
-5. **Win**: Survive 3 minutes with satisfaction > 50% and budget remaining
+5. **Win**: Survive alloted amount of minutes with satisfaction > 50% and budget remaining
 
 ## Game Mechanics
 
@@ -139,7 +139,7 @@ Open your browser and navigate to `http://localhost:5173` to play the game!
 ### Ticket Complexity
 - **Simple (●)** - Quick tasks, low cost
 - **Medium (●●)** - Moderate complexity
-- **Complex (●●●)** - High complexity, may require review if assigned to AI
+- **Complex (●●●)** - High complexity
 
 ### Scoring
 - Complete tickets: **+100 points** each
@@ -222,15 +222,14 @@ npm run build    # Compile TypeScript
 - **REST API**: Simple RESTful endpoints for persisting game data
 
 ### UX/UI Choices
-- **Drag & Drop Interface**: Intuitive interaction model - physically "assign" tickets
+- **Interactive Interface**: Intuitive interaction model - Move your sprite around to BURNINGGG buildings
 - **Color Coding**: Different colors for ticket types for quick visual scanning
 - **Live Stats**: Always-visible budget, satisfaction, and score for informed decisions
-- **Urgency Indicators**: Fire emoji (🔥) shows how urgent each ticket is
 - **Cost Transparency**: Both AI and Human costs shown upfront on each ticket
 
 ### Gameplay Balance
-- **3-minute duration**: Long enough to be engaging, short enough for quick plays
-- **$10,000 starting budget**: Enough for ~100-200 tickets depending on strategy
+- **customizable minute duration**: Long enough to be engaging, short enough for quick plays
+- **customizable $10,000 (default) starting budget**: Enough for ~100-200 tickets depending on strategy
 - **8-second spawn rate**: Creates pressure without being overwhelming
 - **30-second failure timeout**: Encourages quick decision-making
 - **AI cost = 20% of human cost**: Makes AI economically attractive with trade-offs
@@ -241,9 +240,9 @@ npm run build    # Compile TypeScript
 **Problem**: Needed smooth updates for timers, ticket spawning, and assignment processing
 **Solution**: Used multiple `setInterval` timers with proper cleanup in `useEffect` hooks
 
-### Challenge 2: Drag & Drop on Mobile
-**Problem**: Native HTML5 drag-drop doesn't work on touch devices
-**Solution**: Used `@dnd-kit` library which supports both mouse and touch events
+### Challenge 2: UI/UX
+**Problem**: Without a use of a heavyweight framework, it took a little bit of time
+**Solution**: Used straight Tailwind CSS and React to brute force make it look nice
 
 ### Challenge 3: Game State Complexity
 **Problem**: Many interconnected state variables (budget, satisfaction, tickets, assignments)
@@ -260,13 +259,8 @@ npm run build    # Compile TypeScript
 - **Difficulty Levels**: Easy/Medium/Hard modes with different parameters
 - **Power-ups**: Temporary budget boosts or satisfaction shields
 - **Sound Effects**: Audio feedback for ticket completion/failure
-- **Tutorial Mode**: Interactive walkthrough for first-time players
 - **Analytics Dashboard**: Detailed breakdown of player performance
-
-## License
-
-MIT
 
 ## Author
 
-Built as a take-home project demonstrating full-stack development, game design, and UX skills.
+Me, myself and I
