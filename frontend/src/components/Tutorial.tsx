@@ -84,7 +84,7 @@ export function Tutorial({ onStartGame, onBack }: TutorialProps) {
             Admin Tasks (AI)
           </h2>
           <ul className="space-y-2 text-sm text-left inline-block">
-            <li>Appear in the right panel</li>
+            <li>Appear in the left panel</li>
             <li>Assign them to the AI Robot</li>
             <li className="text-red-600 font-semibold">
               Fail after 30 seconds if ignored
