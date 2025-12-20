@@ -38,9 +38,9 @@ export function House({ x, y, ticket, onInteract, isNearby }: HouseProps) {
 
         {/* Ticket info popup when nearby */}
         {isNearby && hasIssue && (
-          <div className="absolute -top-20 left-1/2 transform -translate-x-1/2 bg-white border-2 border-gray-300 rounded-lg p-2 shadow-lg whitespace-nowrap z-30">
-            <div className="text-xs font-bold text-gray-800">{ticket.title}</div>
-            <div className="text-xs text-gray-600 mt-1">Press SPACE to fix</div>
+          <div className="absolute -top-20 left-1/2 transform -translate-x-1/2 bg-white border-2 border-gray-300 rounded-lg p-2 shadow-lg whitespace-nowrap z-30" style={{ fontFamily: '"Courier New", Courier, monospace' }}>
+            <div className="text-xs font-black text-gray-800">{ticket.title}</div>
+            <div className="text-xs font-bold text-gray-600 mt-1">PRESS SPACE TO FIX</div>
           </div>
         )}
       </div>

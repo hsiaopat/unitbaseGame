@@ -15,37 +15,42 @@ export function GameStats({ gameState }: GameStatsProps) {
   const satisfactionColor = gameState.satisfaction < 30 ? 'text-red-600' : 'text-green-600';
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-4 mb-4">
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+    <div className="p-4 mb-4" style={{ fontFamily: '"Courier New", Courier, monospace' }}>
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
         <div className="text-center">
-          <div className="text-2xl font-bold">{formatTime(gameState.timeRemaining)}</div>
-          <div className="text-sm text-gray-600">Time Left</div>
+          <div
+            className="text-5xl font-bold text-blue-600"
+            style={{ fontFamily: '"Courier New", Courier, monospace', letterSpacing: '0.1em' }}
+          >
+            {formatTime(gameState.timeRemaining)}
+          </div>
+          <div className="text-sm font-bold text-gray-700 mt-1">TIME LEFT</div>
         </div>
 
         <div className="text-center">
-          <div className={`text-2xl font-bold ${budgetColor}`}>
+          <div className={`text-3xl font-bold ${budgetColor}`}>
             ${gameState.budget.toLocaleString()}
           </div>
-          <div className="text-sm text-gray-600">Budget</div>
+          <div className="text-sm font-bold text-gray-700 mt-1">BUDGET</div>
         </div>
 
         <div className="text-center">
-          <div className={`text-2xl font-bold ${satisfactionColor}`}>
+          <div className={`text-3xl font-bold ${satisfactionColor}`}>
             {gameState.satisfaction}%
           </div>
-          <div className="text-sm text-gray-600">Satisfaction</div>
+          <div className="text-sm font-bold text-gray-700 mt-1">SATISFACTION</div>
         </div>
 
         <div className="text-center">
-          <div className="text-2xl font-bold text-blue-600">{gameState.score}</div>
-          <div className="text-sm text-gray-600">Score</div>
+          <div className="text-3xl font-bold text-blue-600">{gameState.score}</div>
+          <div className="text-sm font-bold text-gray-700 mt-1">SCORE</div>
         </div>
 
         <div className="text-center">
-          <div className="text-2xl font-bold text-purple-600">
+          <div className="text-3xl font-bold text-purple-600">
             {gameState.completedTickets} / {gameState.failedTickets}
           </div>
-          <div className="text-sm text-gray-600">Done / Failed</div>
+          <div className="text-sm font-bold text-gray-700 mt-1">DONE / FAILED</div>
         </div>
       </div>
     </div>

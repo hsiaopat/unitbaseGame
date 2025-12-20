@@ -2,23 +2,29 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import type { GameState, Ticket, Position, HouseWithTicket } from '../types/game';
 import { generateTicket } from '../utils/ticketGenerator';
 
-const INITIAL_BUDGET = 10000;
-const INITIAL_SATISFACTION = 100;
-const GAME_DURATION = 180; // 3 minutes in seconds
 const TICKET_SPAWN_INTERVAL = 12000; // New ticket every 12 seconds
 const INTERACTION_DISTANCE = 60; // Pixels
 
 // House positions on the game board
 const HOUSE_POSITIONS: Position[] = [
-  { x: 150, y: 150 },
-  { x: 450, y: 150 },
-  { x: 750, y: 150 },
-  { x: 150, y: 400 },
-  { x: 450, y: 400 },
-  { x: 750, y: 400 },
+  { x: 120, y: 120 },
+  { x: 380, y: 120 },
+  { x: 680, y: 120 },
+  { x: 120, y: 380 },
+  { x: 380, y: 380 },
+  { x: 680, y: 380 },
 ];
 
-export function useAvatarGame() {
+export interface GameConfig {
+  initialBudget: number;
+  initialSatisfaction: number;
+  gameDuration: number;
+}
+
+export function useAvatarGame(config?: GameConfig) {
+  const INITIAL_BUDGET = config?.initialBudget ?? 10000;
+  const INITIAL_SATISFACTION = config?.initialSatisfaction ?? 100;
+  const GAME_DURATION = config?.gameDuration ?? 180; // Default 3 minutes in seconds
   const [gameState, setGameState] = useState<GameState>({
     budget: INITIAL_BUDGET,
     satisfaction: INITIAL_SATISFACTION,
@@ -153,7 +159,7 @@ export function useAvatarGame() {
 
   // Game tick - update time, process AI work, check failures
   useEffect(() => {
-    if (!isPlaying || gameState.isGameOver) return;
+    if (!isPlaying) return;
 
     gameTickRef.current = window.setInterval(() => {
       const now = Date.now();
@@ -161,6 +167,9 @@ export function useAvatarGame() {
       const timeRemaining = Math.max(0, GAME_DURATION - elapsed);
 
       setGameState(prev => {
+        // Skip if already game over
+        if (prev.isGameOver) return prev;
+
         let newState = { ...prev, timeRemaining };
 
         // Process completed AI work
@@ -214,9 +223,15 @@ export function useAvatarGame() {
         }
 
         // Check win/lose conditions
-        if (timeRemaining <= 0 || newState.satisfaction <= 0 || newState.budget <= 0) {
+        if (newState.timeRemaining <= 0 || newState.satisfaction <= 0 || newState.budget <= 0) {
+          console.log('Game Over triggered!', {
+            timeRemaining: newState.timeRemaining,
+            satisfaction: newState.satisfaction,
+            budget: newState.budget,
+            completedTickets: newState.completedTickets
+          });
           newState.isGameOver = true;
-          newState.win = newState.satisfaction > 50 && newState.budget > 0;
+          newState.win = newState.satisfaction > 50 && newState.budget > 0 && newState.completedTickets > 0;
           setIsPlaying(false);
         }
 
@@ -227,7 +242,7 @@ export function useAvatarGame() {
     return () => {
       if (gameTickRef.current) clearInterval(gameTickRef.current);
     };
-  }, [isPlaying, gameState.isGameOver, gameState.gameStartTime]);
+  }, [isPlaying, gameState.gameStartTime, GAME_DURATION]);
 
   // Spawn new tickets
   useEffect(() => {
