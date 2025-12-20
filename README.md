@@ -4,9 +4,9 @@ An interactive game simulating the challenges of property management, focusing o
 
 ## Game Concept
 
-You're a property manager facing a chaotic day where tickets are flooding in from all directions - maintenance requests, leasing inquiries, vendor coordination, resident complaints, accounting tasks, and inspections. Your goal is to efficiently triage these tickets by assigning them to either AI agents (fast & cheap but may need review) or human staff (slower & expensive but always reliable).
+You're a property manager facing a chaotic day where tickets are flooding in from all directions - maintenance requests, leasing inquiries, vendor coordination, resident complaints, accounting tasks, and inspections. Your goal is to efficiently triage these tickets by assigning them to either AI agents (fast & cheap but may need review) or human staff (slower & expensive but reliable).
 
-**Win Condition:** Survive 3 minutes with tenant satisfaction above 50% and budget remaining!
+**Win Condition:** Survive in the alloted amount of minutes with tenant satisfaction above 50% and budget remaining!
 
 ## Tech Stack
 
